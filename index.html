@@ -81,6 +81,10 @@ li b{color:var(--cream);font-weight:650}
 .win u{display:inline-block;padding:1px 6px;margin-left:-6px;border-radius:4px;outline:3px solid var(--amber)}
 .win i{justify-self:end;font-style:normal;padding:6px 14px;border:2px solid #fff;border-radius:2px;outline:3px solid var(--amber);outline-offset:2px}
 .icon{text-align:center;font-weight:600}.icon svg{display:block;width:92px;margin:0 auto 10px}
+.ready{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 36px;margin-bottom:48px;padding:30px clamp(20px,3.4vw,40px);border-radius:8px;background:var(--lilac);color:var(--ink)}
+.ready div{flex:1 1 320px}
+.ready h3{font-size:27px;line-height:1.2;margin-bottom:6px}
+.ready :focus-visible{outline-color:var(--ink)}
 .care{max-width:none;padding-top:28px;border-top:1px solid #594781;color:var(--soft)}
 .care p{max-width:760px}.care p+p{margin-top:12px}
 
@@ -113,14 +117,14 @@ li b{color:var(--cream);font-weight:650}
           <h2>«A tu lado» ya es tuya</h2>
           <p>Se está descargando. Mientras llega, mira cómo instalarla.</p>
           <button class="btn" id="see" type="button">Ver los pasos</button>
-          <a href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Descargar otra vez</a>
+          <a data-download href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Descargar otra vez</a>
         </div>
         <div class="half l"></div><div class="half r"></div>
         <div class="ribbon" aria-hidden="true">
           <svg viewBox="-82 -50 164 122"><path fill="#7d4fb0" d="M-6 4-40 70-22 62-12 72 6 8ZM6 4 40 70 22 62 12 72-6 8Z"/><path fill="#a97be0" d="M0 0C-24-46-78-54-78-14-78 26-24 30 0 0ZM0 0C24-46 78-54 78-14 78 26 24 30 0 0Z"/><path fill="#7d4fb0" d="M-8 0C-26-24-56-30-58-13-58 5-28 12-8 0ZM8 0C26-24 56-30 58-13 58 5 28 12 8 0Z"/><rect x="-14" y="-16" width="28" height="32" rx="9" fill="#c79dfa"/></svg>
         </div>
         <div class="cta">
-          <a class="btn" id="go" href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Abrir mi regalo</a>
+          <a class="btn" id="go" data-download href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Abrir mi regalo</a>
         </div>
         <div class="cta phone" id="phone" hidden>
           <p id="where">Este regalo se abre en un computador con Windows.</p>
@@ -148,9 +152,16 @@ li b{color:var(--cream);font-weight:650}
     <li>
       <div class="pic app" aria-hidden="true"><div class="icon"><svg viewBox="0 0 92 92"><rect width="92" height="92" rx="20" fill="#2a1f45"/><rect x="14" y="28" width="26" height="36" rx="2" fill="#ffd08a"/><rect x="52" y="28" width="26" height="36" rx="2" fill="#c79dfa"/><path d="M40 32Q46 42 52 32" fill="none" stroke="#f3dcc6" stroke-width="2.5"/></svg>A tu lado</div></div>
       <h3>Instala y ábrela una vez</h3>
-      <p>Deja todo como está y avanza hasta <b>Instalar</b>. Cuando termine, abre «A tu lado». Lo demás llega con mi invitación.</p>
+      <p>Deja todo como está y avanza hasta <b>Instalar</b>. Cuando termine, abre «A tu lado». <span id="next">Lo demás llega con mi invitación.</span></p>
     </li>
   </ol>
+  <div class="ready" id="ready" hidden>
+    <div>
+      <h3>¿Ya se abrió?</h3>
+      <p id="ready-help">Entonces falta lo mejor: la dejé preparada para nosotros. Si el navegador pregunta, permite abrir «A tu lado».</p>
+    </div>
+    <button class="btn" id="fill" type="button">Preparar mi ventana</button>
+  </div>
   <div class="care">
     <p>Haz esto solo con el archivo que bajaste desde aquí. Si otro programa te muestra el mismo aviso, no lo aceptes sin saber quién lo hizo.</p>
     <p>Si Windows la bloquea y no te deja continuar, no cambies nada en tu computador. Escríbeme y lo vemos juntos.</p>
@@ -163,9 +174,16 @@ li b{color:var(--cream);font-weight:650}
   const gift = $('gift')
   const steps = $('pasos')
 
-  // El apodo va tras la almohadilla (…/#mi-cielo): el navegador no lo envía, así que no queda en ningún registro.
+  // Todo va tras la almohadilla, que el navegador no envía, así que no queda en ningún registro:
+  // solo un apodo (…/#mi-cielo) o los datos que la app guardará (…/#r=…, ver shared/gift.ts).
   let name = ''
-  try { name = decodeURIComponent(location.hash.slice(1)) } catch {}
+  let data = /^#r=([\w-]{1,4000})$/.exec(location.hash)?.[1]
+  try {
+    if (data) {
+      const bytes = Uint8Array.from(atob(data.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
+      name = String(JSON.parse(new TextDecoder().decode(bytes)).a ?? '')
+    } else name = decodeURIComponent(location.hash.slice(1))
+  } catch { data = '' }
   name = name.replace(/-/g, ' ').replace(/[^\p{L}\p{M} ]/gu, '').trim().slice(0, 24)
   if (name) {
     const text = $('message').textContent
@@ -177,6 +195,27 @@ li b{color:var(--cream);font-weight:650}
     const [x, y] = [340 * t, 14 + 224 * t * (1 - t)]
     return `<g class="bulb" fill="${i % 2 ? '#cba4fb' : '#ffd08a'}"><circle cx="${x}" cy="${y}" r="13" opacity=".2"/><circle cx="${x}" cy="${y}" r="6"/></g>`
   }).join('')
+
+  if (data) {
+    $('ready').hidden = false
+    $('next').textContent = 'Luego vuelve a esta página.'
+    $('fill').addEventListener('click', () => {
+      location.href = `watchtogether://regalo?d=${data}`
+      setTimeout(() => {
+        $('ready-help').textContent = 'Mira en «A tu lado»: te pregunta si quieres abrir tu ventana. Si no apareció nada, abre la app una vez y vuelve a pulsar aquí.'
+      }, 1500)
+    })
+  }
+
+  // La descarga es siempre el instalador de la última versión, se llame como se llame.
+  // Si GitHub no responde, queda la dirección escrita arriba.
+  fetch('https://api.github.com/repos/practicanteregistro-ai/a-tu-lado/releases/latest')
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then(({ assets }) => {
+      const url = assets.find((a) => a.name.endsWith('.exe'))?.browser_download_url
+      if (url?.startsWith('https://github.com/')) for (const a of document.querySelectorAll('[data-download]')) a.href = url
+    })
+    .catch(() => {})
 
   const open = () => {
     gift.classList.add('open')
