@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hay un regalo para ti</title>
+<meta name="description" content="Una ventana cerrada, lista para que la abras.">
+<meta property="og:site_name" content="A tu lado">
+<meta property="og:title" content="Hay un regalo para ti">
+<meta property="og:description" content="Una ventana cerrada, lista para que la abras.">
+<!-- WhatsApp exige una dirección completa. -->
+<meta property="og:image" content="https://practicanteregistro-ai.github.io/a-tu-lado/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Yeseva;src:url(yeseva.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--amber:#ffd08a;--lilac:#d9bdf9;--gold:#f0b24e;--plum:#9b6bcd;--night:#2a1f45;--deep:#1c1433;--frame:#f3dcc6;--cream:#ffe9d2;--ink:#2f2140;--soft:#dccbf5}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--cream);font:17px/1.5 Figtree,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Yeseva,Georgia,serif;font-weight:400;text-wrap:balance;overflow-wrap:anywhere}
+
+header{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow:hidden;
+  background:radial-gradient(circle,#dccbf5 1.4px,transparent 2px) 0 0/310px 230px,radial-gradient(circle,#dccbf5 1px,transparent 1.6px) 130px 90px/230px 170px}
+h1{max-width:min(880px,100%);margin:clamp(20px,4vh,44px) auto clamp(18px,3.4vh,36px);padding:10px 20px;background:var(--night);font-size:clamp(28px,3.7vw,46px);line-height:1.16;text-align:center}
+.street{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.36fr) minmax(0,1fr);width:min(1240px,100%);margin:0 auto}
+.house{position:relative;padding:44px clamp(24px,4.4vw,56px) 44px;background:#56447f}
+.house.hers{grid-column:3;background:#62508f}
+.house::before{content:'';position:absolute;inset:-14px -14px auto;height:16px;background:#7965aa}
+.window{position:relative;height:clamp(330px,50vh,430px);overflow:hidden;border:9px solid var(--frame);border-radius:6px;background:var(--amber)}
+.hers .window{background:var(--lilac)}
+.sill{height:16px;margin:0 -14px;border-radius:4px;background:var(--frame)}
+.drape{position:absolute;inset:0 0 auto;width:100%;height:42%}
+.cat{position:absolute;left:12%;bottom:-2px;width:19%;max-width:86px}
+.plant{position:absolute;right:5%;bottom:0;width:15%;max-width:62px}
+.lights{position:absolute;z-index:1;left:36%;width:28%;top:52px;overflow:visible}
+.bulb{opacity:.28;transition:opacity .5s}
+.open .bulb{opacity:1}
+
+.half{position:absolute;top:0;bottom:0;width:51%;transition:transform 1.3s cubic-bezier(.65,0,.2,1);
+  background:repeating-linear-gradient(90deg,#f0b24e 0 26px,#e5a43d 26px 40px,#f6bf63 40px 52px)}
+.half.l{left:0;transform-origin:left}.half.r{right:0;transform-origin:right}
+.open .half{transform:scaleX(0)}
+.ribbon{pointer-events:none;position:absolute;inset:0;transition:opacity .35s,transform .5s cubic-bezier(.4,0,1,1)}
+.ribbon::before{content:'';position:absolute;left:0;right:0;top:calc(36% - 12px);height:24px;background:var(--plum)}
+.ribbon svg{position:absolute;left:50%;top:36%;width:164px;translate:-50% -50%}
+.open .ribbon{opacity:0;transform:translateY(40px)}
+.cta{position:absolute;inset:auto 16px 13%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--ink)}
+.open .cta{display:none}
+.closed-here .ribbon::before{top:calc(24% - 12px)}.closed-here .ribbon svg{top:24%}
+.phone p{padding:12px 18px;border-radius:12px;background:var(--cream);font-weight:600;line-height:1.35;max-width:300px}
+.inside{position:absolute;inset:30% 16px 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--ink);visibility:hidden;opacity:0;transition:opacity .6s .7s}
+.open .inside{visibility:visible;opacity:1}
+.inside h2{font-size:clamp(22px,2.1vw,29px);line-height:1.15}
+.inside p{max-width:270px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:var(--ink);color:var(--cream);font:600 18px Figtree,'Segoe UI',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:#4a3566}.btn:active{transform:scale(.97)}
+.inside a:not(.btn){color:inherit;font-size:15px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.window :focus-visible{outline-color:var(--ink)}
+
+.steps{padding:clamp(48px,7vw,88px) 20px;background:var(--deep)}
+.steps>*{width:min(1130px,100%);margin-inline:auto}
+.steps h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15}
+ol{list-style:none;padding:0;margin-block:40px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+li{display:flex;flex-direction:column;gap:10px}
+li h3{font-size:23px;line-height:1.2;color:var(--amber)}
+li p{color:var(--soft)}
+li b{color:var(--cream);font-weight:650}
+.pic{height:212px;margin-bottom:10px;border-radius:8px;display:grid;place-items:center;padding:18px;color:var(--ink);font:14px/1.4 'Segoe UI',system-ui,sans-serif}
+.dl{background:var(--lilac)}.app{background:var(--amber)}
+.file{display:flex;align-items:center;gap:12px;width:100%;max-width:300px;padding:14px;border-radius:8px;background:#fff;box-shadow:0 5px 0 #2f214022}
+.file svg{flex:none;width:36px}
+.file span{display:block;color:#5b4d6d;font-size:13px}
+.win{align-content:space-between;justify-items:start;background:#0b5cad;color:#fff;padding:20px 22px}
+.win strong{font-weight:400;font-size:21px;line-height:1.2}
+.win u{display:inline-block;padding:1px 6px;margin-left:-6px;border-radius:4px;outline:3px solid var(--amber)}
+.win i{justify-self:end;font-style:normal;padding:6px 14px;border:2px solid #fff;border-radius:2px;outline:3px solid var(--amber);outline-offset:2px}
+.icon{text-align:center;font-weight:600}.icon svg{display:block;width:92px;margin:0 auto 10px}
+.care{max-width:none;padding-top:28px;border-top:1px solid #594781;color:var(--soft)}
+.care p{max-width:760px}.care p+p{margin-top:12px}
+
+@media(max-width:760px){
+  .his,.street>.lights{display:none}
+  .street{grid-template-columns:minmax(0,1fr);width:min(440px,100%)}
+  .house.hers{grid-column:1}
+  .steps ol{grid-template-columns:minmax(0,1fr);max-width:460px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="gift">
+  <h1 id="message">Te hice algo para que veamos películas juntos aunque estemos lejos.</h1>
+  <div class="street">
+    <svg class="lights" viewBox="0 0 340 90" aria-hidden="true"><path d="M0 6Q170 118 340 6" fill="none" stroke="#a593cf" stroke-width="2"/><g id="bulbs"></g></svg>
+    <div class="house his" aria-hidden="true">
+      <div class="window">
+        <svg class="drape" viewBox="0 0 420 190" preserveAspectRatio="none"><path fill="#9b6bcd" d="M0 0H420V22q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0ZM0 0H82C75 74 38 124 0 160ZM420 0V160C382 124 345 74 338 0Z"/></svg>
+        <svg class="cat" viewBox="-20 -68 60 104" fill="#1c1433"><ellipse cy="-20" rx="17" ry="21"/><circle cy="-45" r="13"/><path d="M-12-50-11-66-2-57ZM12-50 11-66 2-57Z"/><path d="M12-4C34-2 40 18 28 34" fill="none" stroke="#1c1433" stroke-width="7" stroke-linecap="round"/></svg>
+      </div>
+      <div class="sill"></div>
+    </div>
+    <div class="house hers">
+      <div class="window">
+        <svg class="drape" viewBox="0 0 420 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0b24e" d="M0 0H420V22q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0q-35 24-70 0ZM0 0H82C75 74 38 124 0 160ZM420 0V160C382 124 345 74 338 0Z"/></svg>
+        <svg class="plant" viewBox="-29 -87 58 87" aria-hidden="true"><path d="M-20-34H20L14 0H-14Z" fill="#6d4d99"/><path d="M0-34C-4-60-26-62-28-78-10-78 0-66 0-50 2-72 14-84 28-86 30-68 16-56 0-34" fill="#3f7a5f"/></svg>
+        <div class="inside" id="inside" tabindex="-1">
+          <h2>«A tu lado» ya es tuya</h2>
+          <p>Se está descargando. Mientras llega, mira cómo instalarla.</p>
+          <button class="btn" id="see" type="button">Ver los pasos</button>
+          <a href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Descargar otra vez</a>
+        </div>
+        <div class="half l"></div><div class="half r"></div>
+        <div class="ribbon" aria-hidden="true">
+          <svg viewBox="-82 -50 164 122"><path fill="#7d4fb0" d="M-6 4-40 70-22 62-12 72 6 8ZM6 4 40 70 22 62 12 72-6 8Z"/><path fill="#a97be0" d="M0 0C-24-46-78-54-78-14-78 26-24 30 0 0ZM0 0C24-46 78-54 78-14 78 26 24 30 0 0Z"/><path fill="#7d4fb0" d="M-8 0C-26-24-56-30-58-13-58 5-28 12-8 0ZM8 0C26-24 56-30 58-13 58 5 28 12 8 0Z"/><rect x="-14" y="-16" width="28" height="32" rx="9" fill="#c79dfa"/></svg>
+        </div>
+        <div class="cta">
+          <a class="btn" id="go" href="https://github.com/practicanteregistro-ai/a-tu-lado/releases/latest/download/A-tu-lado-Instalador-0.4.0.exe">Abrir mi regalo</a>
+        </div>
+        <div class="cta phone" id="phone" hidden>
+          <p id="where">Este regalo se abre en un computador con Windows.</p>
+          <button class="btn" id="copy" type="button">Copiar el enlace</button>
+        </div>
+      </div>
+      <div class="sill"></div>
+    </div>
+  </div>
+</header>
+
+<section class="steps" id="pasos">
+  <h2>Tres pasos y estamos en la misma ventana</h2>
+  <ol>
+    <li>
+      <div class="pic dl" aria-hidden="true"><div class="file"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#2f2140"/><path d="M18 8v13m-6-5 6 6 6-6M10 27h16" fill="none" stroke="#ffd08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div>A-tu-lado-Instalador<span>Abrir archivo</span></div></div></div>
+      <h3>Abre el archivo</h3>
+      <p>Lo encuentras en las descargas del navegador. Si el navegador lo detiene, busca los tres puntos junto al archivo y elige <b>Conservar</b>.</p>
+    </li>
+    <li>
+      <div class="pic win" aria-hidden="true"><strong>Windows protegió su PC</strong><u>Más información</u><i>Ejecutar de todas formas</i></div>
+      <h3>Dile que sí a Windows</h3>
+      <p>Puede salir un aviso azul. Aparece porque la app la hice yo y Windows no la conoce. Pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
+    </li>
+    <li>
+      <div class="pic app" aria-hidden="true"><div class="icon"><svg viewBox="0 0 92 92"><rect width="92" height="92" rx="20" fill="#2a1f45"/><rect x="14" y="28" width="26" height="36" rx="2" fill="#ffd08a"/><rect x="52" y="28" width="26" height="36" rx="2" fill="#c79dfa"/><path d="M40 32Q46 42 52 32" fill="none" stroke="#f3dcc6" stroke-width="2.5"/></svg>A tu lado</div></div>
+      <h3>Instala y ábrela una vez</h3>
+      <p>Deja todo como está y avanza hasta <b>Instalar</b>. Cuando termine, abre «A tu lado». Lo demás llega con mi invitación.</p>
+    </li>
+  </ol>
+  <div class="care">
+    <p>Haz esto solo con el archivo que bajaste desde aquí. Si otro programa te muestra el mismo aviso, no lo aceptes sin saber quién lo hizo.</p>
+    <p>Si Windows la bloquea y no te deja continuar, no cambies nada en tu computador. Escríbeme y lo vemos juntos.</p>
+  </div>
+</section>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id)
+  const gift = $('gift')
+  const steps = $('pasos')
+
+  // El apodo va tras la almohadilla (…/#mi-cielo): el navegador no lo envía, así que no queda en ningún registro.
+  let name = ''
+  try { name = decodeURIComponent(location.hash.slice(1)) } catch {}
+  name = name.replace(/-/g, ' ').replace(/[^\p{L}\p{M} ]/gu, '').trim().slice(0, 24)
+  if (name) {
+    const text = $('message').textContent
+    $('message').textContent = `${name[0].toLocaleUpperCase('es')}${name.slice(1)}, ${text[0].toLowerCase()}${text.slice(1)}`
+  }
+
+  $('bulbs').innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const t = (i + 1) / 8
+    const [x, y] = [340 * t, 14 + 224 * t * (1 - t)]
+    return `<g class="bulb" fill="${i % 2 ? '#cba4fb' : '#ffd08a'}"><circle cx="${x}" cy="${y}" r="13" opacity=".2"/><circle cx="${x}" cy="${y}" r="6"/></g>`
+  }).join('')
+
+  const open = () => {
+    gift.classList.add('open')
+    steps.hidden = false
+  }
+  $('see').addEventListener('click', () => {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+    steps.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+  })
+  const seen = () => { try { return localStorage.getItem('regalo') } catch { return null } }
+
+  if (/Windows NT/.test(navigator.userAgent)) {
+    steps.hidden = true
+    // Al volver para releer los pasos no hace falta descargar de nuevo.
+    if (seen()) {
+      open()
+      $('inside').querySelector('p').textContent = 'Aquí siguen los pasos, por si los necesitas.'
+    }
+    $('go').addEventListener('click', () => {
+      open()
+      $('inside').focus({ preventScroll: true })
+      try { localStorage.setItem('regalo', '1') } catch {}
+    })
+  } else {
+    steps.hidden = true
+    $('go').parentElement.hidden = true
+    $('phone').hidden = false
+    gift.classList.add('closed-here')
+    $('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href)
+        $('copy').textContent = 'Enlace copiado'
+      } catch {
+        $('where').textContent = 'No se pudo copiar. Abre este mismo mensaje en un computador con Windows.'
+      }
+    })
+  }
+}
+</script>
+</body>
+</html>
